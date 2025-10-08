@@ -1,0 +1,116 @@
+/* 1. Import fonts first! Always at the very top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+/* 2. Tailwind base, components, utilities */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Modern LMS Design System - All colors, gradients, fonts, animations */
+@layer base {
+  :root {
+    /* Modern LMS Color Palette */
+    --background: 0 0% 100%;
+    --foreground: 225 15% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 225 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 15% 15%;
+
+    /* Primary: Modern Blue Gradient */
+    --primary: 217 91% 60%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 220 100% 88%;
+    --primary-dark: 217 91% 45%;
+
+    /* Secondary: Elegant Purple */
+    --secondary: 262 83% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 262 83% 88%;
+
+    /* Success: Fresh Green */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 76% 88%;
+
+    /* Warning: Modern Orange */
+    --warning: 25 95% 53%;
+    --warning-foreground: 0 0% 100%;
+
+    --muted: 225 25% 97%;
+    --muted-foreground: 225 15% 55%;
+
+    --accent: 225 25% 95%;
+    --accent-foreground: 225 15% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 225 20% 92%;
+    --input: 225 20% 92%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* LMS Specific Design Tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(217 91% 60%) 0%, hsl(262 83% 58%) 100%);
+    --card-gradient: linear-gradient(145deg, hsl(0 0% 100%) 0%, hsl(225 25% 98%) 100%);
+    --glass-bg: hsla(0 0% 100% / 0.8);
+
+    /* Shadows */
+    --shadow-sm: 0 2px 4px -1px hsl(225 15% 25% / 0.07);
+    --shadow-md: 0 4px 12px -2px hsl(225 15% 25% / 0.12);
+    --shadow-lg: 0 12px 24px -4px hsl(225 15% 25% / 0.15);
+    --shadow-hero: 0 20px 40px -12px hsl(217 91% 60% / 0.4);
+
+    /* Animations */
+    --animation-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --animation-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .dark {
+    /* dark mode overrides ... same as your code */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+}
+
+@layer components {
+  /* Hero Section Styles */
+  .hero-gradient { background: var(--hero-gradient); }
+  .glass-card { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid hsl(var(--border)); }
+
+  /* Button Variants */
+  .btn-hero { @apply bg-gradient-to-r from-primary to-secondary text-white font-semibold px-8 py-4 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105; box-shadow: var(--shadow-hero); }
+  .btn-ghost { @apply bg-transparent border-2 border-white/20 text-white font-semibold px-8 py-4 rounded-xl hover:bg-white/10 backdrop-blur-sm transition-all duration-300; }
+
+  /* Course Card */
+  .course-card { @apply bg-white rounded-2xl p-6 border border-border hover:shadow-lg transition-all duration-300 hover:scale-[1.02]; background: var(--card-gradient); box-shadow: var(--shadow-md); }
+
+  /* Animations */
+  .animate-fade-up { animation: fadeUp 0.6s var(--animation-smooth) forwards; }
+  .animate-float { animation: float 3s ease-in-out infinite; }
+
+  /* Stats Counter */
+  .stats-card { @apply bg-white/80 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
